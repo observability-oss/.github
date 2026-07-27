@@ -1,35 +1,38 @@
-# Agent observability, from your coding agent
+# observability-oss
 
-Open-source skills, plugins, and templates that connect **Claude Code** and
-**GitHub Copilot** to the [Progress Observability Platform](https://www.telerik.com/ai-observability-platform)
-— read traces, track cost, and build evals over MCP, without leaving your editor.
+Open-source tools for **AI agent observability** — plugins, skills, and starter
+templates that connect coding agents (Claude Code, GitHub Copilot, and ~70 more
+via skills.sh) to the
+[Progress Observability Platform](https://www.telerik.com/ai-observability-platform):
+read traces, track cost, and build evals over MCP, straight from your editor.
 
-**Start here → [observability-oss.github.io](https://observability-oss.github.io)**
+> Independent community project — not affiliated with, or endorsed by, Progress Software.
 
-## What's in this org
+## Start here
 
-| Repo | What it is |
-|---|---|
-| [progress-observability-plugin](https://github.com/observability-oss/progress-observability-plugin) | Six skills for Claude Code and VS Code / Copilot: `trace-triage`, `cost-report`, `coverage-gaps`, `generate-eval`, `health-check`, and `scaffold-agent`. One read-only MCP connection underneath. |
-| [dotnet-agent-starter](https://github.com/observability-oss/dotnet-agent-starter) | A .NET agent on Microsoft Agent Framework + Azure OpenAI, instrumented with the Progress SDK — clone it, add keys, and your first traces are in the platform. |
-| [observability-oss.github.io](https://github.com/observability-oss/observability-oss.github.io) | The hub: [docs for every skill](https://observability-oss.github.io/docs.html) and a free, browser-only [LLM-as-a-Judge eval builder](https://observability-oss.github.io/eval-builder.html). |
-
-## Install (Claude Code)
+**[observability-oss.github.io](https://observability-oss.github.io)** — docs, install
+paths, and a free in-browser [LLM-as-a-Judge eval builder](https://observability-oss.github.io/eval-builder.html).
 
 ```
 /plugin marketplace add observability-oss/progress-observability-plugin
 /plugin install progress-observability@progress-observability
 ```
 
-Then `/health-check` to verify your setup, and you're in the loop:
-**triage a failure → find the eval gap → build the judge → track the cost.**
+or, for any other coding agent: `npx skills add observability-oss/progress-observability-plugin`
 
-## Get involved
+## What's in the org
 
-Using these tools, or want a say in what gets built next? Reach the maintainer
-on [LinkedIn](https://www.linkedin.com/in/lyuata/) or Discord (`Lyubomir Atanasov`).
+| Repo | What it is |
+|---|---|
+| [progress-observability-plugin](https://github.com/observability-oss/progress-observability-plugin) | Seven skills over one MCP connection — **instrument-agent** (retrofit observability onto an existing Python/TypeScript/.NET agent), **scaffold-agent** (new instrumented .NET agent), **health-check**, **trace-triage**, **cost-report**, **coverage-gaps**, **generate-eval** — packaged for Claude Code, Copilot, and skills.sh |
+| [dotnet-agent-starter](https://github.com/observability-oss/dotnet-agent-starter) | .NET agent template on Microsoft Agent Framework + Azure OpenAI, instrumented with the Progress SDK — clone it, or let `/scaffold-agent` tailor it |
+| [observability-oss.github.io](https://github.com/observability-oss/observability-oss.github.io) | The hub site |
 
----
+Everything is tested continuously: private fixture repos run the skills against
+the live platform in CI every week, in all three languages.
 
-*Independent community project — not affiliated with or endorsed by Progress
-Software. MIT-licensed.*
+## Maintainer
+
+Lyubomir Atanasov — [LinkedIn](https://www.linkedin.com/in/lyuata/)
+
+MIT licensed.
